@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/vendor/
+build/.cache/
+test-results/
+playwright-report/
+*.log
+
+# made by npm run rules
+public/rules.zip
+public/licences.txt
+src/rules-version.json

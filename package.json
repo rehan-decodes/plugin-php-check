@@ -1,0 +1,38 @@
+{
+  "name": "plugin-php-check",
+  "version": "1.0.0",
+  "description": "Check WordPress plugins against a newer PHP version in your browser, before you touch the site. Nothing to install.",
+  "type": "module",
+  "private": true,
+  "license": "GPL-3.0-or-later",
+  "author": "Rehan Ur Rashid (https://rehanurrashid.com)",
+  "repository": { "type": "git", "url": "git+https://github.com/rehan-decodes/plugin-php-check.git" },
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "rules": "node build/pack-rules.mjs",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "truth": "node scripts/truth.ts",
+    "live": "node scripts/live.ts"
+  },
+  "dependencies": {
+    "@php-wasm/universal": "3.1.73",
+    "@php-wasm/util": "3.1.73",
+    "@php-wasm/web-8-3": "3.1.73",
+    "fflate": "0.8.4",
+    "wasm-feature-detect": "1.8.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "fast-check": "5.0.1",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

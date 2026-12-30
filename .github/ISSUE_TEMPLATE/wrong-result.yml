@@ -1,0 +1,30 @@
+name: Wrong result or bug
+description: A finding that isn't a problem, a problem the scan missed, or something that broke
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please use invented data, and never paste a client's plugin list or code from a paid plugin.
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Windows
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: Plugin, plugin version and PHP version you chose
+      placeholder: Classic Editor 1.7.0, PHP 8.5
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did, step by step
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes:
+      label: What the page showed, and what you expected
+      placeholder: |
+        Showed: "The integer cast is deprecated since PHP 8.5" on line 10
+        Expected: nothing, because line 10 is a comment
+    validations: { required: true }
