@@ -67,6 +67,12 @@ export function makeSteps(rows: Row[], current: Target, target: Target): Step[] 
   return all.filter((s) => s.always || s.rows.length).map(({ title, text, rows: r }) => ({ title, text, rows: r }));
 }
 
+/** How one plugin is written in the order: its name, the versions, and why it stands there. */
+export const nameOf = ({ plugin, facts }: Row) => (facts.kind === 'found' || facts.kind === 'closed' ? facts.name : plugin.name);
+export const versionsOf = ({ plugin, facts, place }: Row) =>
+  facts.kind === 'found' && plugin.version && place.group !== 'current' && place.group !== 'ask' ? `${plugin.version} to ${facts.version}` : plugin.version;
+export const whyOf = ({ place, scan }: Row, target: Target) => `${place.reason}.${scan ? ` Scan of version ${scan.version || 'unknown'}: ${scanSummary(scan, target)}` : ''}`;
+
 /** A cell that starts like a formula would run in a spreadsheet, so it gets a quote in front. */
 const cell = (v: string) => {
   const text = /^[=+\-@\t\r]/.test(v) ? `'${v}` : v;

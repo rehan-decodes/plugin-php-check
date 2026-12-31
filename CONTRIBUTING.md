@@ -20,3 +20,5 @@ To add a case:
 - **A list that can't be read:** add it to `tests/parse.test.ts`, watch it fail, then change `src/parse.ts`.
 - **A wrong place in the order:** add it to `tests/order.test.ts`, then change `src/order.ts`.
 - **A scan problem:** run `npm run truth -- 8.5 path/to/plugin.zip`. It scans the same zip in the browser and with `phpcs`, and prints every difference. There should be none.
+
+`npm run artifact` builds a demo with eight invented plugins as one file, `dist-artifact/index.html`, for a Claude artifact. It uses the same order rules as the tool. Its text and plugins are in `artifact/`, and the browser tests run on that file too.

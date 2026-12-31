@@ -1,11 +1,12 @@
 import './style.css';
 import { type Facts, lookUp } from './directory.ts';
-import { type Place, place, versionProblem } from './order.ts';
+import { place, versionProblem } from './order.ts';
 import { type ParsedList, parseList } from './parse.ts';
 import { ENDS, TARGETS, type Target, freshEnds } from './php-versions.ts';
-import { LABEL, type Row, groupFindings, makeSteps, scanSummary, toCsv } from './report.ts';
+import { type Row, toCsv } from './report.ts';
 import rules from './rules-version.json';
 import { type Progress, ScanError, type ScanResult, startScan } from './scan-client.ts';
+import { badge, button, day, el, link, resultView, stepsView } from './views.ts';
 
 const COMMAND = 'wp plugin list --format=csv';
 const SAMPLE = 'name,status,update,version\nclassic-editor,active,none,1.6.7\ncontact-form-7,active,available,6.1.4\nmy-custom-plugin,active,none,1.0.0';
@@ -13,22 +14,6 @@ const INSTALLED = [
   ["Eli's PHP Compatibility Scanner", 'https://wordpress.org/plugins/eli-php-compatibility-scanner/'],
   ['BrightLeaf Digital PHP Compatibility Scanner', 'https://wordpress.org/plugins/brightleaf-digital-php-compatibility-scanner/'],
 ] as const;
-
-type Attrs = Record<string, string | number | boolean | ((e: never) => void)>;
-/** Text is always added as text, never as HTML. */
-function el<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = {}, ...kids: Array<Node | string>): HTMLElementTagNameMap[K] {
-  const node = document.createElement(tag);
-  for (const [name, v] of Object.entries(attrs)) {
-    if (typeof v === 'function') node.addEventListener(name, v as EventListener);
-    else if (typeof v === 'boolean') node.toggleAttribute(name, v);
-    else node.setAttribute(name, String(v));
-  }
-  node.append(...kids);
-  return node;
-}
-const link = (href: string, text: string) => el('a', { href, target: '_blank', rel: 'noopener' }, text);
-const button = (text: string, look: string, click: () => void, more: Attrs = {}) => el('button', { type: 'button', class: look, click, ...more }, text);
-const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric' });
 
 // ------------------------------------------------------------------- state
 
@@ -152,8 +137,6 @@ const rowsNow = (): Row[] => {
   });
 };
 
-const badge = ({ group }: Place) => el('span', { class: `badge ${group}` }, el('i', { 'aria-hidden': 'true' }), LABEL[group]);
-
 function drawFacts(): void {
   const rows = rowsNow();
   const heads = ['Plugin', 'Yours', 'Newest', 'Needs PHP', 'Tested with WP', 'Last update', 'What to do', 'Code'];
@@ -249,21 +232,6 @@ function explain(e: ScanError): Node[] {
     el('pre', {}, e.message.slice(0, 600))];
 }
 
-function resultView(r: ScanResult, target: Target): HTMLElement {
-  const groups = groupFindings(r.findings);
-  const spot = (f: ScanResult['findings'][number]) => el('li', {}, el('code', {}, f.file), ' line ', el('b', {}, String(f.line)));
-  const FIRST = 8;
-  return el('div', { class: 'result' },
-    el('p', { class: 'verdict' }, el('b', {}, scanSummary(r, target))),
-    el('p', { class: 'hint' }, `${r.name || 'Plugin'}, version ${r.version || 'unknown'}, ${r.files} PHP ${r.files === 1 ? 'file' : 'files'} read.`),
-    ...(groups.length ? [el('ul', { class: 'findings' }, ...groups.map((g) => el('li', { class: g.type },
-      el('p', {}, el('span', { class: `kind ${g.type}` }, el('i', { 'aria-hidden': 'true' }), g.type === 'error' ? 'Error' : 'Warning'), ` ${g.message}`),
-      el('ul', { class: 'places' }, ...g.places.slice(0, FIRST).map(spot)),
-      ...(g.places.length > FIRST ? [el('details', {}, el('summary', {}, `${g.places.length - FIRST} more places`), el('ul', { class: 'places' }, ...g.places.slice(FIRST).map(spot)))] : [])))),
-      el('p', { class: 'hint' }, `An error means PHP ${target} no longer has this, or treats it differently. A warning means it is outdated, or may be a problem. A finding is a pointer, not proof: the plugin may check the PHP version before it uses that line.`)] : []),
-    ...(r.unread.length ? [el('p', { class: 'hint' }, `Could not be read: ${r.unread.slice(0, 10).join(', ')}${r.unread.length > 10 ? ` and ${r.unread.length - 10} more` : ''}.`)] : []));
-}
-
 // --------------------------------------------------------------------- zip
 
 const zips: { key: string; name: string }[] = [];
@@ -322,14 +290,9 @@ function drawOrder(): void {
   const head = el('h2', { id: 'h-order' }, el('span', { class: 'number' }, '3. '), 'Your upgrade order');
   if (!checked || !rows.length) return orderBox.replaceChildren(head, el('p', { class: 'hint' }, 'Paste a list first.'));
   const { current, target } = checked;
-  const item = (r: Row) => el('li', {},
-    el('b', {}, r.facts.kind === 'found' || r.facts.kind === 'closed' ? r.facts.name : r.plugin.name),
-    r.facts.kind === 'found' && r.plugin.version && r.place.group !== 'current' && r.place.group !== 'ask' ? ` ${r.plugin.version} to ${r.facts.version}` : ` ${r.plugin.version}`,
-    el('span', { class: 'why' }, `${r.place.reason}.${r.scan ? ` Scan of version ${r.scan.version || 'unknown'}: ${scanSummary(r.scan, target)}` : ''}`));
   orderBox.replaceChildren(head,
     el('p', { class: 'hint' }, `From PHP ${current} to PHP ${target}. Made ${day(new Date().toISOString().slice(0, 10))}.`),
-    el('ol', { class: 'steps' }, ...makeSteps(rows, current, target).map((s) => el('li', {}, el('h3', {}, s.title), el('p', {}, s.text),
-      ...(s.rows.length ? [el('ul', {}, ...s.rows.map(item))] : [])))),
+    stepsView(rows, current, target),
     el('p', { class: 'hint' }, 'This order comes from public plugin data and a code scan. Neither can promise that a site will work, so the staging copy has the last word.'),
     el('div', { class: 'actions' }, button('Print this list', 'main', () => print()), button('Download CSV', 'plain', saveCsv)));
 }

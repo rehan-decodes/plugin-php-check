@@ -68,7 +68,7 @@ li{display:flex;justify-content:space-between;align-items:baseline;padding:27px 
 .bad{background:#fdf1ee}.bad span{color:#a8321f;font-weight:800;font-size:34px}
 p{margin:0 0 34px;font:800 44px B;letter-spacing:-.02em}
 </style><div class="sign"><div><small>PHP</small>8.2<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4 13l8 8 8-8"/></svg>8.5</div></div>
-<div><p>Plugin PHP Check</p><ul>${row('Tiny Forms', 'up to date')}${row('Quick Gallery', 'update before')}${row('Old Slider', 'line 46', true)}${row('Shop Labels', 'update after')}</ul></div>`);
+<div><p>Plugin PHP Check</p><ul>${row('Tiny Forms', 'up to date')}${row('Corner Gallery', 'update before')}${row('Old Slider', 'line 46', true)}${row('Shop Labels', 'update after')}</ul></div>`);
 await card.evaluate(() => document.fonts.ready);
 await card.screenshot({ path: `${out}/social-preview.png` });
 await browser.close();

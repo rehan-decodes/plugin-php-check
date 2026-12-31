@@ -37,7 +37,7 @@ function makePlugin(cell: string, more: Partial<Record<string, string>> = {}): L
   const status = (more.status ?? '').trim().toLowerCase();
   const kind = status === 'must-use' ? 'must-use' : status === 'dropin' ? 'dropin' : 'plugin';
   const bare = kind === 'plugin' ? name.replace(/\.php$/i, '') : name;
-  if (bare.length > 100 || !/^[\p{L}\p{N}][\p{L}\p{N} ._'’®™&:+(),!|–-]*$/u.test(bare)) return null;
+  if (bare.length > 100 || !/^[\p{L}\p{N}][\p{L}\p{N} ._'’®™&:+(),!|\u2013-]*$/u.test(bare)) return null;
   const slug = toSlug(bare);
   if (!slug) return null;
   const update = (more.update ?? '').trim().toLowerCase();

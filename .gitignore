@@ -1,5 +1,6 @@
 node_modules/
 dist/
+dist-artifact/
 build/vendor/
 build/.cache/
 test-results/
