@@ -53,7 +53,7 @@ test('the build for after the launch has the links', ({}, info) => {
   const out = info.outputPath('live.html');
   execFileSync(process.execPath, ['scripts/artifact.ts', '--live', '--out', out]);
   const live = readFileSync(out, 'utf8');
-  expect(links(live)).toEqual(['https://github.com/rehan-decodes/plugin-php-check', 'https://rehanurrashid.com', 'https://rehanurrashid.com/open-source/php-compatibility-checker/']);
+  expect(links(live)).toEqual(['https://github.com/rehan-decodes/plugin-php-check', 'https://rehanurrashid.com', 'https://rehanurrashid.com/php-compatibility-checker/']);
   expect(live).not.toContain('added at launch');
   expect(live).toContain('Check your own list');
 });

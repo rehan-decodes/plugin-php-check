@@ -8,7 +8,7 @@ import { CODE, CURRENT, type DemoRow, FIXED_SCAN, LINE, PLACES, ROWS, SCAN, TARG
 /** Set by scripts/artifact.ts: true once the project page is public. */
 declare const __LINKS_LIVE__: boolean;
 const ownCheck = () => (__LINKS_LIVE__
-  ? [el('a', { class: 'plain', href: 'https://rehanurrashid.com/open-source/php-compatibility-checker/', target: '_blank', rel: 'noopener' }, 'Check your own list')]
+  ? [el('a', { class: 'plain', href: 'https://rehanurrashid.com/php-compatibility-checker/', target: '_blank', rel: 'noopener' }, 'Check your own list')]
   : []);
 
 const SCREENS = ['The list', 'Sort it', 'One warning', 'The order'];

@@ -110,6 +110,6 @@ All licences are in `licences.txt`, which `npm run rules` makes and the site ser
 
 ## License
 
-GPL-3.0-or-later. Made by [Rehan Ur Rashid](https://rehanurrashid.com). There's more on [the project page](https://rehanurrashid.com/open-source/php-compatibility-checker/), and it's the "Prove" step of the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
+GPL-3.0-or-later. Made by [Rehan Ur Rashid](https://rehanurrashid.com). There's more on [the project page](https://rehanurrashid.com/php-compatibility-checker/), and it's the "Prove" step of the [Prove and Undo playbook](https://github.com/rehan-decodes/prove-and-undo).
 
 Not affiliated with WordPress.
