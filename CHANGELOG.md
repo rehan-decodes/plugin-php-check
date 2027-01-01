@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0 (not released yet)
+## 1.0.0 (2027-01-01)
 
 First version. Paste a plugin list, see what WordPress.org says about each one, scan the code for a newer PHP version in the browser, drop in a zip of a paid or custom plugin, and print the order for the upgrade.
 
